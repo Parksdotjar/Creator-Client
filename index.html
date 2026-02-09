@@ -1,0 +1,257 @@
+<!--
+README
+- Run: Open index.html in a modern browser (no server needed).
+- Notes: All data is mock data and rendered by app.js.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creator Client</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+      <div class="loading-mark">
+        <div class="loading-brand">Creator Coaster</div>
+        <div class="loading-ring"></div>
+      </div>
+      <p class="loading-text">Preparing Creator Client...</p>
+    </div>
+
+    <div id="app" class="app" aria-hidden="true">
+      <aside class="sidebar panel" aria-label="Primary">
+        <div class="brand-block">
+          <div class="brand-title">CREATOR CLIENT</div>
+          <div class="brand-subtitle">by Creator Coaster</div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" data-section="home">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 11.5L12 4l8 7.5v7a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="nav-label">Home</span>
+          </button>
+          <button class="nav-item" data-section="library">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+                fill="currentColor"
+              />
+              <path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span class="nav-label">Library</span>
+          </button>
+          <button class="nav-item" data-section="store">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 7h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"
+                fill="currentColor"
+              />
+              <path d="M9 7a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span class="nav-label">Store</span>
+          </button>
+          <button class="nav-item" data-section="vault">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="14" rx="2" fill="currentColor" />
+              <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6" fill="none" />
+            </svg>
+            <span class="nav-label">Vault</span>
+          </button>
+          <button class="nav-item" data-section="community">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="10" r="3" fill="currentColor" />
+              <circle cx="16.5" cy="10.5" r="2.5" fill="currentColor" />
+              <path
+                d="M4.5 19a4.5 4.5 0 0 1 9 0"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+              <path
+                d="M13.5 19a3.5 3.5 0 0 1 6.5 0"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+            </svg>
+            <span class="nav-label">Community</span>
+          </button>
+          <button class="nav-item" data-section="settings">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 6.2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6zm8 5.8l-2.1.4a6.4 6.4 0 0 1-.8 1.9l1.3 1.7-1.7 1.7-1.7-1.3a6.4 6.4 0 0 1-1.9.8L12 20l-1-.2-1-.2-.4-2.1a6.4 6.4 0 0 1-1.9-.8l-1.7 1.3-1.7-1.7 1.3-1.7a6.4 6.4 0 0 1-.8-1.9L4 12l.2-1 .2-1 2.1-.4a6.4 6.4 0 0 1 .8-1.9L5.8 5 7.5 3.3l1.7 1.3a6.4 6.4 0 0 1 1.9-.8L12 2l1 .2 1 .2.4 2.1a6.4 6.4 0 0 1 1.9.8l1.7-1.3 1.7 1.7-1.3 1.7a6.4 6.4 0 0 1 .8 1.9L20 12z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="user-card" id="user-card">
+          <div class="avatar" id="user-avatar" aria-hidden="true"></div>
+          <div class="user-meta">
+            <div class="user-name" id="user-name">Loading...</div>
+            <div class="user-handle" id="user-handle"></div>
+            <div class="user-status">
+              <span class="status-dot" id="user-status-dot" aria-hidden="true"></span>
+              <span class="status-text" id="user-status-text"></span>
+            </div>
+            <button class="link-button" id="manage-account">Manage Account</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" aria-label="Launcher content">
+        <section class="hero panel" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <p class="hero-kicker" id="hero-kicker">Featured Update</p>
+            <h1 id="hero-title">Eclipse Protocol</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              Secure the grid, deploy new creator tools, and launch with confidence.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="play-btn">PLAY / LAUNCH</button>
+              <button class="btn btn-secondary" id="details-btn">View Details</button>
+            </div>
+            <div class="hero-meta" id="hero-meta"></div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orb"></div>
+            <div class="hero-grid"></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Highlights</h2>
+            <button class="ghost-button">See All</button>
+          </div>
+          <div class="cards-grid" id="news-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section split">
+          <div class="panel patch-panel">
+            <div class="section-header">
+              <h2>Patch Notes</h2>
+              <span class="meta-pill" id="patch-version"></span>
+            </div>
+            <ul id="patch-list" class="patch-list"></ul>
+          </div>
+          <div class="panel feature-panel">
+            <div class="section-header">
+              <h2>Featured</h2>
+              <span class="meta-pill">Creator Lab</span>
+            </div>
+            <div id="featured-card" class="featured-card" tabindex="0" role="button" aria-label="Open featured">
+              <div class="featured-title" id="featured-title"></div>
+              <p class="featured-body" id="featured-body"></p>
+              <button class="btn btn-ghost">Explore</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Recently Used</h2>
+            <div class="carousel-actions">
+              <button class="icon-button" data-carousel="prev" aria-label="Scroll left">
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button class="icon-button" data-carousel="next" aria-label="Scroll right">
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="carousel" id="recent-carousel">
+            <div class="carousel-track" id="recent-track"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="social-panel" aria-label="Social">
+        <div class="panel tabs" role="tablist" aria-label="Social tabs">
+          <button class="tab active" role="tab" aria-selected="true" aria-controls="friends-panel" id="tab-friends">
+            Friends
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="messages-panel" id="tab-messages">
+            Messages
+          </button>
+        </div>
+
+        <div id="friends-panel" class="panel friends-panel" role="tabpanel" aria-labelledby="tab-friends">
+          <div class="friends-header">
+            <h3>Online Now</h3>
+            <span class="friends-count" id="friends-count"></span>
+          </div>
+          <div class="friends-list" id="friends-list"></div>
+        </div>
+
+        <div id="messages-panel" class="panel messages-panel" role="tabpanel" aria-labelledby="tab-messages" hidden>
+          <div class="messages-list" id="messages-list"></div>
+        </div>
+
+        <div class="panel chat-preview" id="chat-preview" aria-live="polite">
+          <div class="chat-header">Party Chat</div>
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input">
+            <input type="text" placeholder="Type a message..." aria-label="Chat input" disabled />
+          </div>
+        </div>
+
+        <div class="friend-popover" id="friend-popover" role="dialog" aria-hidden="true">
+          <div class="popover-header">
+            <div class="popover-name" id="popover-name"></div>
+            <div class="popover-status" id="popover-status"></div>
+          </div>
+          <div class="popover-actions">
+            <button class="btn btn-secondary popover-btn" data-action="message">Message</button>
+            <button class="btn btn-secondary popover-btn" data-action="invite">Invite</button>
+            <button class="btn btn-ghost popover-btn" data-action="view">View Profile</button>
+          </div>
+        </div>
+      </aside>
+
+      <div
+        class="modal"
+        id="install-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="install-title"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <div class="modal-content panel">
+          <h3 id="install-title">Installing Updates</h3>
+          <p id="install-subtitle">Preparing assets...</p>
+          <div class="progress">
+            <div
+              class="progress-bar"
+              id="progress-bar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            ></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-percent">0%</span>
+            <span id="progress-status">Checking packages</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+        <span id="toast-message"></span>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
